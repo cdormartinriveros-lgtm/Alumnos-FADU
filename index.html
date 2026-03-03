@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secretaría de Posgrado FADU-UBA – Cohortes 2024-2025</title>
+<style>
+/* Estilos generales (copiados del original) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f5f7; color: #222; min-height: 100vh; }
+header { background: #1a1a2e; color: white; padding: 18px 32px; display: flex; align-items: center; gap: 16px; }
+header img { height: 48px; }
+header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.5px; }
+header p { font-size: 0.85rem; color: #aac; margin-top: 2px; }
+.container { max-width: 1100px; margin: 32px auto; padding: 0 16px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.card { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 20px 24px; text-decoration: none; color: inherit; border-left: 5px solid #ccc; transition: box-shadow 0.2s, transform 0.2s; display: flex; flex-direction: column; gap: 8px; }
+.card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.13); transform: translateY(-2px); }
+.card .code { font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; color: #888; text-transform: uppercase; }
+.card .name { font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.card .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.badge { font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+.count { font-size: 0.82rem; color: #666; }
+footer { text-align: center; color: #aaa; font-size: 0.78rem; padding: 28px; margin-top: 40px; }
+
+/* Nuevos estilos para selector y buscador */
+.cohorte-selector {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.cohorte-btn {
+    background: white;
+    border: 2px solid #1a1a2e;
+    padding: 10px 24px;
+    border-radius: 40px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #1a1a2e;
+}
+.cohorte-btn.activo {
+    background: #1a1a2e;
+    color: white;
+}
+.global-search {
+    margin-bottom: 30px;
+    position: relative;
+}
+.global-search input {
+    width: 100%;
+    padding: 14px 20px;
+    border: 2px solid #dde;
+    border-radius: 50px;
+    font-size: 1rem;
+    outline: none;
+}
+.global-search input:focus {
+    border-color: #1a3a6c;
+}
+.resultados-busqueda {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+}
+.resultado-item {
+    padding: 12px 20px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+.resultado-item:hover {
+    background: #f0f4ff;
+}
+.resultado-item small {
+    color: #666;
+    font-size: 0.8rem;
+    display: block;
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Secretaría de Posgrado – FADU · UBA</h1>
+    <p>Padrón de Alumnos · Cohortes 2024-2025</p>
+  </div>
+</header>
+<div class="container">
+  <!-- Buscador global -->
+  <div class="global-search">
+    <input type="text" id="buscadorGlobal" placeholder="🔍  Buscar alumno por apellido, DNI o email...">
+    <div id="resultados" class="resultados-busqueda"></div>
+  </div>
+
+  <!-- Selector de cohorte -->
+  <div class="cohorte-selector" id="cohorteSelector">
+    <button class="cohorte-btn activo" data-cohorte="1">1° Cohorte 2024</button><button class="cohorte-btn" data-cohorte="2">2° Cohorte 2024</button><button class="cohorte-btn" data-cohorte="3">1° Cohorte 2025</button><button class="cohorte-btn" data-cohorte="4">2° Cohorte 2025</button>
+  </div>
+
+  <!-- Grid de programas -->
+  <div class="card-grid" id="card-grid"></div>
+</div>
+<footer>FADU-UBA · Secretaría de Posgrado · Sistema de Gestión de Alumnos</footer>
+
+<script>
+// Datos de programas (generados automáticamente)
+const programas = [{"codigo": "114", "nombre": "Historia y Crítica de la Arquitectura, el Diseño y el Urbanismo (MAHCADU)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 13, "archivo": "prog_114_1c.html"}, {"codigo": "115", "nombre": "Diseño de Mobiliario (DIMO)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 14, "archivo": "prog_115_1c.html"}, {"codigo": "116", "nombre": "Planeamiento del Recurso Físico en Salud (CIRFS)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 14, "archivo": "prog_116_1c.html"}, {"codigo": "117", "nombre": "Planificación del Paisaje", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 17, "archivo": "prog_117_1c.html"}, {"codigo": "118", "nombre": "Planificación Urbana y Regional (PROPUR)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 26, "archivo": "prog_118_1c.html"}, {"codigo": "121", "nombre": "Gestión Estratégica de Diseño (GED)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 13, "archivo": "prog_121_1c.html"}, {"codigo": "123", "nombre": "Maestría en Proyecto Arquitectónico (MaPA)", "tipo": "MAESTRÍA", "color": "#e8edf7", "cohorte": 1, "alumnos": 16, "archivo": "prog_123_1c.html"}, {"codigo": "124", "nombre": "Proyecto Urbano (CEPU)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 5, "archivo": "prog_124_1c.html"}, {"codigo": "128", "nombre": "Gestión Ambiental Metropolitana (GAM)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 5, "archivo": "prog_128_1c.html"}, {"codigo": "130", "nombre": "Lógica y Técnica de la Forma", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 7, "archivo": "prog_130_1c.html"}, {"codigo": "131", "nombre": "Conservación y Rehabilitación del Patrimonio Arquitectónico", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 11, "archivo": "prog_131_1c.html"}, {"codigo": "134", "nombre": "Seguridad e Higiene en la Industria de la Construcción", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 16, "archivo": "prog_134_1c.html"}, {"codigo": "225", "nombre": "Producción y Gestión de Obras", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 22, "archivo": "prog_225_1c.html"}, {"codigo": "410", "nombre": "Sociología del Diseño (DISO)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 12, "archivo": "prog_410_1c.html"}, {"codigo": "415", "nombre": "Hábitat y Pobreza Urbana en América Latina (MHyPUAL)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 8, "archivo": "prog_415_1c.html"}, {"codigo": "416", "nombre": "Diseño y Gestión de Marcas y Sistemas de Identidad (DIGEMSI)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 26, "archivo": "prog_416_1c.html"}, {"codigo": "438", "nombre": "Convergencia Multimedial", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 1, "archivo": "prog_438_1c.html"}, {"codigo": "458", "nombre": "Investigación Proyectual – Orientación Vivienda", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 12, "archivo": "prog_458_1c.html"}, {"codigo": "497", "nombre": "Desarrollo de Proyectos Inmobiliarios (DPI)", "tipo": "PROGRAMA", "color": "#fdf0e0", "cohorte": 1, "alumnos": 81, "archivo": "prog_497_1c.html"}, {"codigo": "546", "nombre": "Maestría en Ciudades", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 19, "archivo": "prog_546_1c.html"}, {"codigo": "563", "nombre": "Diseño del Espacio Interior (DIES)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 40, "archivo": "prog_563_1c.html"}, {"codigo": "593", "nombre": "Modelado de Edificios con Información (BIM)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 45, "archivo": "prog_593_1c.html"}, {"codigo": "603", "nombre": "Sustentabilidad en Arquitectura y Urbanismo (SAU)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 21, "archivo": "prog_603_1c.html"}, {"codigo": "608", "nombre": "Estudios Urbanos y de la Vivienda en América Latina. (MEUVAL)", "tipo": "MAESTRÍA", "color": "#e8edf7", "cohorte": 1, "alumnos": 9, "archivo": "prog_608_1c.html"}, {"codigo": "610", "nombre": "Acústica Arquitectónica", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 1, "alumnos": 4, "archivo": "prog_610_1c.html"}, {"codigo": "P003", "nombre": "Ilustración Profesional", "tipo": "PROGRAMA", "color": "#fdf0e0", "cohorte": 1, "alumnos": 43, "archivo": "prog_P003_1c.html"}, {"codigo": "P009", "nombre": "Paisaje Urbano (MPU)", "tipo": "MAESTRÍA", "color": "#e8edf7", "cohorte": 1, "alumnos": 1, "archivo": "prog_P009_1c.html"}, {"codigo": "114", "nombre": "Historia y Crítica de la Arquitectura, el Diseño y el Urbanismo (MAHCADU)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 2, "alumnos": 12, "archivo": "prog_114_2c.html"}, {"codigo": "117", "nombre": "Planificación del Paisaje", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 2, "alumnos": 7, "archivo": "prog_117_2c.html"}, {"codigo": "118", "nombre": "Planificación Urbana y Regional (PROPUR)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 2, "alumnos": 2, "archivo": "prog_118_2c.html"}, {"codigo": "126", "nombre": "Diseño Comunicacional (diCom)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 2, "alumnos": 29, "archivo": "prog_126_2c.html"}, {"codigo": "128", "nombre": "Gestión Ambiental Metropolitana (GAM)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 2, "alumnos": 3, "archivo": "prog_128_2c.html"}, {"codigo": "134", "nombre": "Seguridad e Higiene en la Industria de la Construcción", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 2, "alumnos": 2, "archivo": "prog_134_2c.html"}, {"codigo": "415", "nombre": "Hábitat y Pobreza Urbana en América Latina (MHyPUAL)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 2, "alumnos": 7, "archivo": "prog_415_2c.html"}, {"codigo": "458", "nombre": "Investigación Proyectual – Orientación Vivienda", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 2, "alumnos": 1, "archivo": "prog_458_2c.html"}, {"codigo": "497", "nombre": "Desarrollo de Proyectos Inmobiliarios (DPI)", "tipo": "PROGRAMA", "color": "#fdf0e0", "cohorte": 2, "alumnos": 32, "archivo": "prog_497_2c.html"}, {"codigo": "546", "nombre": "Maestría en Ciudades", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 2, "alumnos": 5, "archivo": "prog_546_2c.html"}, {"codigo": "593", "nombre": "Modelado de Edificios con Información (BIM)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 2, "alumnos": 55, "archivo": "prog_593_2c.html"}, {"codigo": "608", "nombre": "Estudios Urbanos y de la Vivienda en América Latina. (MEUVAL)", "tipo": "MAESTRÍA", "color": "#e8edf7", "cohorte": 2, "alumnos": 6, "archivo": "prog_608_2c.html"}, {"codigo": "114", "nombre": "Historia y Crítica de la Arquitectura, el Diseño y el Urbanismo (MAHCADU)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 21, "archivo": "prog_114_3c.html"}, {"codigo": "115", "nombre": "Diseño de Mobiliario (DIMO)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 22, "archivo": "prog_115_3c.html"}, {"codigo": "116", "nombre": "Planeamiento del Recurso Físico en Salud (CIRFS)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 13, "archivo": "prog_116_3c.html"}, {"codigo": "117", "nombre": "Planificación del Paisaje", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 10, "archivo": "prog_117_3c.html"}, {"codigo": "118", "nombre": "Planificación Urbana y Regional (PROPUR)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 44, "archivo": "prog_118_3c.html"}, {"codigo": "121", "nombre": "Gestión Estratégica de Diseño (GED)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 18, "archivo": "prog_121_3c.html"}, {"codigo": "128", "nombre": "Gestión Ambiental Metropolitana (GAM)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 2, "archivo": "prog_128_3c.html"}, {"codigo": "123", "nombre": "Maestría en Proyecto Arquitectónico (MaPA)", "tipo": "MAESTRÍA", "color": "#e8edf7", "cohorte": 3, "alumnos": 17, "archivo": "prog_123_3c.html"}, {"codigo": "124", "nombre": "Proyecto Urbano (CEPU)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 3, "archivo": "prog_124_3c.html"}, {"codigo": "126", "nombre": "Diseño Comunicacional (diCom)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 2, "archivo": "prog_126_3c.html"}, {"codigo": "130", "nombre": "Lógica y Técnica de la Forma", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 12, "archivo": "prog_130_3c.html"}, {"codigo": "458", "nombre": "Investigación Proyectual – Orientación Vivienda", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 21, "archivo": "prog_458_3c.html"}, {"codigo": "134", "nombre": "Seguridad e Higiene en la Industria de la Construcción", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 13, "archivo": "prog_134_3c.html"}, {"codigo": "415", "nombre": "Hábitat y Pobreza Urbana en América Latina (MHyPUAL)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 2, "archivo": "prog_415_3c.html"}, {"codigo": "416", "nombre": "Diseño y Gestión de Marcas y Sistemas de Identidad (DIGEMSI)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 32, "archivo": "prog_416_3c.html"}, {"codigo": "410", "nombre": "Sociología del Diseño (DISO)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 16, "archivo": "prog_410_3c.html"}, {"codigo": "431", "nombre": "Conservación y Rehabilitación del Patrimonio Arquitectónico", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 14, "archivo": "prog_431_3c.html"}, {"codigo": "225", "nombre": "Producción y Gestión de Obras", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 32, "archivo": "prog_225_3c.html"}, {"codigo": "563", "nombre": "Diseño del Espacio Interior (DIES)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 41, "archivo": "prog_563_3c.html"}, {"codigo": "546", "nombre": "Maestría en Ciudades", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 12, "archivo": "prog_546_3c.html"}, {"codigo": "593", "nombre": "Modelado de Edificios con Información (BIM)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 50, "archivo": "prog_593_3c.html"}, {"codigo": "603", "nombre": "Sustentabilidad en Arquitectura y Urbanismo (SAU)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 18, "archivo": "prog_603_3c.html"}, {"codigo": "608", "nombre": "Estudios Urbanos y de la Vivienda en América Latina. (MEUVAL)", "tipo": "MAESTRÍA", "color": "#e8edf7", "cohorte": 3, "alumnos": 2, "archivo": "prog_608_3c.html"}, {"codigo": "609", "nombre": "Estudios Urbanos y de la Vivienda en América Latina. (MEUVAL)", "tipo": "MAESTRÍA", "color": "#e8edf7", "cohorte": 3, "alumnos": 1, "archivo": "prog_609_3c.html"}, {"codigo": "P009", "nombre": "Paisaje Urbano (MPU)", "tipo": "MAESTRÍA", "color": "#e8edf7", "cohorte": 3, "alumnos": 4, "archivo": "prog_P009_3c.html"}, {"codigo": "497", "nombre": "Desarrollo de Proyectos Inmobiliarios (DPI)", "tipo": "PROGRAMA", "color": "#fdf0e0", "cohorte": 3, "alumnos": 47, "archivo": "prog_497_3c.html"}, {"codigo": "P003", "nombre": "Ilustración Profesional", "tipo": "PROGRAMA", "color": "#fdf0e0", "cohorte": 3, "alumnos": 44, "archivo": "prog_P003_3c.html"}, {"codigo": "610", "nombre": "Acústica Arquitectónica", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 1, "archivo": "prog_610_3c.html"}, {"codigo": "438", "nombre": "Convergencia Multimedial", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 3, "alumnos": 1, "archivo": "prog_438_3c.html"}, {"codigo": "611", "nombre": "Diseño de Iluminación Arquitectónica Profesional", "tipo": "PROGRAMA", "color": "#fdf0e0", "cohorte": 3, "alumnos": 23, "archivo": "prog_611_3c.html"}, {"codigo": "589", "nombre": "Diseño de juegos, juguetes e interfaces lúdicas", "tipo": "PROGRAMA", "color": "#fdf0e0", "cohorte": 3, "alumnos": 14, "archivo": "prog_589_3c.html"}, {"codigo": "P015", "nombre": "Diseño y Dimensionado Estructural", "tipo": "PROGRAMA", "color": "#fdf0e0", "cohorte": 3, "alumnos": 3, "archivo": "prog_P015_3c.html"}, {"codigo": "P004", "nombre": "Diseño y Gestión de Ciudades Inteligentes e Inclusivas", "tipo": "PROGRAMA", "color": "#fdf0e0", "cohorte": 3, "alumnos": 1, "archivo": "prog_P004_3c.html"}, {"codigo": "P012", "nombre": "Industria 4.0: Tecnología y Negocios en la Cuarta Revolución Industrial", "tipo": "PROGRAMA", "color": "#fdf0e0", "cohorte": 3, "alumnos": 6, "archivo": "prog_P012_3c.html"}, {"codigo": "226", "nombre": "Proyecto de Edificios para la Salud: Tipologías Contemporáneas", "tipo": "PROGRAMA", "color": "#fdf0e0", "cohorte": 3, "alumnos": 9, "archivo": "prog_226_3c.html"}, {"codigo": "P010", "nombre": "Transformaciones Territoriales y Derecho a la Ciudad", "tipo": "PROGRAMA", "color": "#fdf0e0", "cohorte": 3, "alumnos": 10, "archivo": "prog_P010_3c.html"}, {"codigo": "114", "nombre": "Historia y Crítica de la Arquitectura, el Diseño y el Urbanismo (MAHCADU)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 4, "alumnos": 7, "archivo": "prog_114_4c.html"}, {"codigo": "117", "nombre": "Planificación del Paisaje", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 4, "alumnos": 7, "archivo": "prog_117_4c.html"}, {"codigo": "118", "nombre": "Planificación Urbana y Regional (PROPUR)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 4, "alumnos": 1, "archivo": "prog_118_4c.html"}, {"codigo": "124", "nombre": "Proyecto Urbano (CEPU)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 4, "alumnos": 2, "archivo": "prog_124_4c.html"}, {"codigo": "129", "nombre": "Diseño Comunicacional (diCom)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 4, "alumnos": 59, "archivo": "prog_129_4c.html"}, {"codigo": "546", "nombre": "Maestría en Ciudades", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 4, "alumnos": 2, "archivo": "prog_546_4c.html"}, {"codigo": "593", "nombre": "Modelado de Edificios con Información (BIM)", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 4, "alumnos": 42, "archivo": "prog_593_4c.html"}, {"codigo": "P009", "nombre": "Paisaje Urbano (MPU)", "tipo": "MAESTRÍA", "color": "#e8edf7", "cohorte": 4, "alumnos": 1, "archivo": "prog_P009_4c.html"}, {"codigo": "227", "nombre": "Arquitectura Sustentable", "tipo": "CARRERA", "color": "#e8f4ee", "cohorte": 4, "alumnos": 2, "archivo": "prog_227_4c.html"}, {"codigo": "P004", "nombre": "Diseño y Gestión de Ciudades Inteligentes e Inclusivas", "tipo": "PROGRAMA", "color": "#fdf0e0", "cohorte": 4, "alumnos": 1, "archivo": "prog_P004_4c.html"}, {"codigo": "497", "nombre": "Desarrollo de Proyectos Inmobiliarios (DPI)", "tipo": "PROGRAMA", "color": "#fdf0e0", "cohorte": 4, "alumnos": 24, "archivo": "prog_497_4c.html"}];
+
+// Elementos del DOM
+const grid = document.getElementById('card-grid');
+const buscadorGlobal = document.getElementById('buscadorGlobal');
+const resultadosDiv = document.getElementById('resultados');
+const selectorDiv = document.getElementById('cohorteSelector');
+let cohorteActivo = 1;
+
+// Cargar alumnos.json para búsqueda global
+let todosAlumnos = [];
+fetch('alumnos.json')
+  .then(response => response.json())
+  .then(data => {
+    todosAlumnos = data;
+  });
+
+// Función para renderizar las tarjetas según cohorte
+function renderizarTarjetas(cohorte) {
+  const filtrados = programas.filter(p => p.cohorte === cohorte);
+  grid.innerHTML = filtrados.map(p => `
+    <a class="card" href="${p.archivo}" style="border-left-color: ${p.color}" data-cohorte="${p.cohorte}">
+      <div class="code">Código ${p.codigo}</div>
+      <div class="name">${p.nombre}</div>
+      <div class="meta">
+        <span class="badge" style="background:${p.color};color:${p.color === '#fdf0e0' ? '#7b3f00' : (p.color === '#e8edf7' ? '#1a3a6c' : '#2d6a4f')}">${p.tipo}</span>
+        <span class="count">${p.alumnos} alumnos</span>
+      </div>
+    </a>
+  `).join('');
+}
+
+// Evento cambio de cohorte (delegación)
+selectorDiv.addEventListener('click', (e) => {
+  const btn = e.target.closest('.cohorte-btn');
+  if (!btn) return;
+  document.querySelectorAll('.cohorte-btn').forEach(b => b.classList.remove('activo'));
+  btn.classList.add('activo');
+  cohorteActivo = parseInt(btn.dataset.cohorte);
+  renderizarTarjetas(cohorteActivo);
+});
+
+// Búsqueda global
+buscadorGlobal.addEventListener('input', function() {
+  const texto = this.value.toLowerCase().trim();
+  if (texto.length < 2) {
+    resultadosDiv.style.display = 'none';
+    return;
+  }
+  const resultados = todosAlumnos.filter(a =>
+    a.apellido.toLowerCase().includes(texto) ||
+    a.nombre.toLowerCase().includes(texto) ||
+    a.dni.includes(texto) ||
+    a.email.toLowerCase().includes(texto)
+  ).slice(0, 15);
+
+  if (resultados.length === 0) {
+    resultadosDiv.style.display = 'none';
+    return;
+  }
+
+  resultadosDiv.innerHTML = resultados.map(r => `
+    <div class="resultado-item" onclick="window.location.href='${r.archivo}'">
+      <strong>${r.apellido}, ${r.nombre}</strong> <small>${r.dni}</small><br>
+      <small>${r.programa} · Cohorte ${r.cohorte}</small>
+    </div>
+  `).join('');
+  resultadosDiv.style.display = 'block';
+});
+
+// Ocultar resultados al hacer clic fuera
+document.addEventListener('click', function(e) {
+  if (!buscadorGlobal.contains(e.target) && !resultadosDiv.contains(e.target)) {
+    resultadosDiv.style.display = 'none';
+  }
+});
+
+// Render inicial
+renderizarTarjetas(1);
+</script>
+</body>
+</html>

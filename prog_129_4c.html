@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diseño Comunicacional (diCom) – Posgrado FADU</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f5f7; color: #222; min-height: 100vh; }
+header { background: #1a1a2e; color: white; padding: 18px 32px; display: flex; align-items: center; gap: 16px; }
+header img { height: 48px; }
+header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.5px; }
+header p { font-size: 0.85rem; color: #aac; margin-top: 2px; }
+.container { max-width: 1100px; margin: 32px auto; padding: 0 16px; }
+.back-btn { display: inline-flex; align-items: center; gap: 6px; color: #1a3a6c; text-decoration: none; font-size: 0.9rem; font-weight: 600; margin-bottom: 20px; }
+.back-btn:hover { text-decoration: underline; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.card { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 20px 24px; text-decoration: none; color: inherit; border-left: 5px solid #ccc; transition: box-shadow 0.2s, transform 0.2s; display: flex; flex-direction: column; gap: 8px; }
+.card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.13); transform: translateY(-2px); }
+.card .code { font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; color: #888; text-transform: uppercase; }
+.card .name { font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.card .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.badge { font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+.count { font-size: 0.82rem; color: #666; }
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+thead { background: #1a1a2e; color: white; }
+thead th { padding: 13px 14px; text-align: left; font-size: 0.82rem; letter-spacing: 0.5px; text-transform: uppercase; }
+tbody tr { border-bottom: 1px solid #eee; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #f7f9ff; }
+tbody td { padding: 11px 14px; font-size: 0.88rem; }
+.td-num { color: #555; font-size: 0.8rem; }
+.td-email a { color: #1a3a6c; text-decoration: none; }
+.td-email a:hover { text-decoration: underline; }
+.prog-header { background: white; border-radius: 10px; padding: 20px 28px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+.prog-header h2 { font-size: 1.25rem; font-weight: 700; color: #1a1a2e; }
+.prog-header .sub { font-size: 0.82rem; color: #888; margin-top: 4px; }
+.search-bar { margin-bottom: 18px; }
+.search-bar input { width: 100%; padding: 10px 16px; border: 1.5px solid #dde; border-radius: 8px; font-size: 0.95rem; outline: none; }
+.search-bar input:focus { border-color: #1a3a6c; }
+footer { text-align: center; color: #aaa; font-size: 0.78rem; padding: 28px; margin-top: 40px; }
+
+#tabla-alumnos tr.hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Secretaría de Posgrado – FADU · UBA</h1>
+    <p>Padrón de Alumnos · Cohortes 2024-2025</p>
+  </div>
+</header>
+<div class="container">
+  <a class="back-btn" href="index.html">← Volver al índice de programas</a>
+  <div class="prog-header">
+    <div>
+      <h2>Diseño Comunicacional (diCom)</h2>
+      <div class="sub">Código de imputación: <strong>129</strong></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="badge" style="background:#e8f4ee;color:#2d6a4f">CARRERA</span>
+      <span class="count"><strong>59</strong> alumnos inscriptos</span>
+    </div>
+  </div>
+  <div class="search-bar">
+    <input type="text" id="buscador" placeholder="🔍  Buscar por apellido, nombre, DNI o e-mail..." oninput="filtrar()">
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Apellido</th>
+        <th>Nombre</th>
+        <th>DNI / Documento</th>
+        <th>E-Mail</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-alumnos">
+      
+        <tr>
+          <td class="td-num">1</td>
+          <td><strong>GERBAUDO</strong></td>
+          <td>MARINA</td>
+          <td class="td-num">25998544</td>
+          <td class="td-email"><a href="mailto:marina.bsas.arg@gmail.com">marina.bsas.arg@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">2</td>
+          <td><strong>VERA</strong></td>
+          <td>CAROLINA EVA</td>
+          <td class="td-num">41972193</td>
+          <td class="td-email"><a href="mailto:caroeva97.cv@gmail.com">caroeva97.cv@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">3</td>
+          <td><strong>GONZALEZ CORIA</strong></td>
+          <td>MARIA SOL</td>
+          <td class="td-num">43700663</td>
+          <td class="td-email"><a href="mailto:mariasolgc2001@gmail.com">mariasolgc2001@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">4</td>
+          <td><strong>PFEFFERKORN</strong></td>
+          <td>ANA</td>
+          <td class="td-num">33768069</td>
+          <td class="td-email"><a href="mailto:anapfefferkorn@gmail.com">anapfefferkorn@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">5</td>
+          <td><strong>SAFAR</strong></td>
+          <td>RAISA</td>
+          <td class="td-num">40099112</td>
+          <td class="td-email"><a href="mailto:rai.safar96@gmail.com">rai.safar96@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">6</td>
+          <td><strong>AGUIRRE</strong></td>
+          <td>NANCY PAMELA</td>
+          <td class="td-num">28023770</td>
+          <td class="td-email"><a href="mailto:nancypamelaaguirre.770a@fadu.uba.ar">nancypamelaaguirre.770a@fadu.uba.ar</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">7</td>
+          <td><strong>MARTINEZ</strong></td>
+          <td>AYELEN FLORENCIA</td>
+          <td class="td-num">38931979</td>
+          <td class="td-email"><a href="mailto:afmflormartinez@gmail.com">afmflormartinez@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">8</td>
+          <td><strong>NARDONI COLABELLO</strong></td>
+          <td>VALENTIN MANUEL</td>
+          <td class="td-num">42197635</td>
+          <td class="td-email"><a href="mailto:valennardoni99@gmail.com">valennardoni99@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">9</td>
+          <td><strong>BOULAN</strong></td>
+          <td>GINETTE</td>
+          <td class="td-num">43263369</td>
+          <td class="td-email"><a href="mailto:ginetteboulan@gmail.com">ginetteboulan@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">10</td>
+          <td><strong>LOPEZ DELGADO</strong></td>
+          <td>CARLOS FEDERICO</td>
+          <td class="td-num">94497907</td>
+          <td class="td-email"><a href="mailto:cafelopez@gmail.com">cafelopez@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">11</td>
+          <td><strong>PINTADO PESANTEZ</strong></td>
+          <td>JUAN ANDRES</td>
+          <td class="td-num">107271371</td>
+          <td class="td-email"><a href="mailto:jpintadoo1998@gmail.com">jpintadoo1998@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">12</td>
+          <td><strong>BARRETO DA SILVA</strong></td>
+          <td>MARTA MARIA</td>
+          <td class="td-num">1147877270</td>
+          <td class="td-email"><a href="mailto:martambarretos@gmail.com">martambarretos@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">13</td>
+          <td><strong>VICTORIANO YAÑEZ</strong></td>
+          <td>PABLO ANDRES</td>
+          <td class="td-num">155798815</td>
+          <td class="td-email"><a href="mailto:pablovictorianoy@gmail.com">pablovictorianoy@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">14</td>
+          <td><strong>MINGORANCE</strong></td>
+          <td>GONZALO DAVID</td>
+          <td class="td-num">30594677</td>
+          <td class="td-email"><a href="mailto:gonzalomingorance@gmail.com">gonzalomingorance@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">15</td>
+          <td><strong>ZUBIAURRE</strong></td>
+          <td>MARIA VICTORIA</td>
+          <td class="td-num">37834708</td>
+          <td class="td-email"><a href="mailto:mzu.victoria@gmail.com">mzu.victoria@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">16</td>
+          <td><strong>LOPEZ BARCALA</strong></td>
+          <td>PILAR</td>
+          <td class="td-num">41614857</td>
+          <td class="td-email"><a href="mailto:piluulopezbarcala@gmail.com">piluulopezbarcala@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">17</td>
+          <td><strong>PARRA</strong></td>
+          <td>GUILLERMO</td>
+          <td class="td-num">42358655</td>
+          <td class="td-email"><a href="mailto:p.guille.willy@gmail.com">p.guille.willy@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">18</td>
+          <td><strong>SOLANO DAZA</strong></td>
+          <td>DANY STIVEN</td>
+          <td class="td-num">1012385743</td>
+          <td class="td-email"><a href="mailto:dssolanod@unal.edu.co">dssolanod@unal.edu.co</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">19</td>
+          <td><strong>SALOMON</strong></td>
+          <td>JUAN PABLO</td>
+          <td class="td-num">33693259</td>
+          <td class="td-email"><a href="mailto:juanpablo.salomon@ucse.edu.ar">juanpablo.salomon@ucse.edu.ar</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">20</td>
+          <td><strong>MAMANI</strong></td>
+          <td>DIEGO ARMANDO</td>
+          <td class="td-num">34387391</td>
+          <td class="td-email"><a href="mailto:diegoar.m@outlook.com">diegoar.m@outlook.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">21</td>
+          <td><strong>SALVITTI</strong></td>
+          <td>MELISA</td>
+          <td class="td-num">38790873</td>
+          <td class="td-email"><a href="mailto:ms.salvitti9@gmail.com">ms.salvitti9@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">22</td>
+          <td><strong>ROMERO HINESTROZA</strong></td>
+          <td>MARIA GABRIELA</td>
+          <td class="td-num">95514576</td>
+          <td class="td-email"><a href="mailto:other.alien96@gmail.com">other.alien96@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">23</td>
+          <td><strong>PRESA</strong></td>
+          <td>FERNANDA</td>
+          <td class="td-num">28167238</td>
+          <td class="td-email"><a href="mailto:fernandapresa@gmail.com">fernandapresa@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">24</td>
+          <td><strong>NEGRI</strong></td>
+          <td>MARTINA</td>
+          <td class="td-num">34123600</td>
+          <td class="td-email"><a href="mailto:martinegri@gmail.com">martinegri@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">25</td>
+          <td><strong>ALVAREZ</strong></td>
+          <td>BRIAN EMILIANO</td>
+          <td class="td-num">35588653</td>
+          <td class="td-email"><a href="mailto:brianemilianoalvarez@gmail.com">brianemilianoalvarez@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">26</td>
+          <td><strong>ORELLANA MORENO</strong></td>
+          <td>JOHANNA MICAELA</td>
+          <td class="td-num">37423046</td>
+          <td class="td-email"><a href="mailto:joham.orellana@gmail.com">joham.orellana@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">27</td>
+          <td><strong>CEBALLO</strong></td>
+          <td>CAROLINA DE LA PAZ</td>
+          <td class="td-num">37895594</td>
+          <td class="td-email"><a href="mailto:ceballocarolina@gmail.com">ceballocarolina@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">28</td>
+          <td><strong>LANDABURU</strong></td>
+          <td>JUAN PABLO</td>
+          <td class="td-num">38789161</td>
+          <td class="td-email"><a href="mailto:juanpi.landaburu@gmail.com">juanpi.landaburu@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">29</td>
+          <td><strong>GUERRA</strong></td>
+          <td>CAMILA AYLEN</td>
+          <td class="td-num">38851172</td>
+          <td class="td-email"><a href="mailto:camila.95.aylen@gmail.com">camila.95.aylen@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">30</td>
+          <td><strong>CAVALLARO TOR</strong></td>
+          <td>VIRGINIA</td>
+          <td class="td-num">4508951</td>
+          <td class="td-email"><a href="mailto:inia24@gmail.com">inia24@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">31</td>
+          <td><strong>GERBAUDO</strong></td>
+          <td>MARINA</td>
+          <td class="td-num">25998544</td>
+          <td class="td-email"><a href="mailto:marina.bsas.arg@gmail.com">marina.bsas.arg@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">32</td>
+          <td><strong>VERA</strong></td>
+          <td>CAROLINA EVA</td>
+          <td class="td-num">41972193</td>
+          <td class="td-email"><a href="mailto:caroeva97.cv@gmail.com">caroeva97.cv@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">33</td>
+          <td><strong>GONZALEZ CORIA</strong></td>
+          <td>MARIA SOL</td>
+          <td class="td-num">43700663</td>
+          <td class="td-email"><a href="mailto:mariasolgc2001@gmail.com">mariasolgc2001@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">34</td>
+          <td><strong>SAFAR</strong></td>
+          <td>RAISA</td>
+          <td class="td-num">40099112</td>
+          <td class="td-email"><a href="mailto:rai.safar96@gmail.com">rai.safar96@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">35</td>
+          <td><strong>AGUIRRE</strong></td>
+          <td>NANCY PAMELA</td>
+          <td class="td-num">28023770</td>
+          <td class="td-email"><a href="mailto:nancypamelaaguirre.770a@fadu.uba.ar">nancypamelaaguirre.770a@fadu.uba.ar</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">36</td>
+          <td><strong>NARDONI COLABELLO</strong></td>
+          <td>VALENTIN MANUEL</td>
+          <td class="td-num">42197635</td>
+          <td class="td-email"><a href="mailto:valennardoni99@gmail.com">valennardoni99@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">37</td>
+          <td><strong>BOULAN</strong></td>
+          <td>GINETTE</td>
+          <td class="td-num">43263369</td>
+          <td class="td-email"><a href="mailto:ginetteboulan@gmail.com">ginetteboulan@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">38</td>
+          <td><strong>LOPEZ DELGADO</strong></td>
+          <td>CARLOS FEDERICO</td>
+          <td class="td-num">94497907</td>
+          <td class="td-email"><a href="mailto:cafelopez@gmail.com">cafelopez@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">39</td>
+          <td><strong>PINTADO PESANTEZ</strong></td>
+          <td>JUAN ANDRES</td>
+          <td class="td-num">107271371</td>
+          <td class="td-email"><a href="mailto:jpintadoo1998@gmail.com">jpintadoo1998@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">40</td>
+          <td><strong>BARRETO DA SILVA</strong></td>
+          <td>MARTA MARIA</td>
+          <td class="td-num">1147877270</td>
+          <td class="td-email"><a href="mailto:martambarretos@gmail.com">martambarretos@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">41</td>
+          <td><strong>VICTORIANO YAÑEZ</strong></td>
+          <td>PABLO ANDRES</td>
+          <td class="td-num">155798815</td>
+          <td class="td-email"><a href="mailto:pablovictorianoy@gmail.com">pablovictorianoy@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">42</td>
+          <td><strong>MINGORANCE</strong></td>
+          <td>GONZALO DAVID</td>
+          <td class="td-num">30594677</td>
+          <td class="td-email"><a href="mailto:gonzalomingorance@gmail.com">gonzalomingorance@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">43</td>
+          <td><strong>ZUBIAURRE</strong></td>
+          <td>MARIA VICTORIA</td>
+          <td class="td-num">37834708</td>
+          <td class="td-email"><a href="mailto:mzu.victoria@gmail.com">mzu.victoria@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">44</td>
+          <td><strong>LOPEZ BARCALA</strong></td>
+          <td>PILAR</td>
+          <td class="td-num">41614857</td>
+          <td class="td-email"><a href="mailto:piluulopezbarcala@gmail.com">piluulopezbarcala@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">45</td>
+          <td><strong>PARRA</strong></td>
+          <td>GUILLERMO</td>
+          <td class="td-num">42358655</td>
+          <td class="td-email"><a href="mailto:p.guille.willy@gmail.com">p.guille.willy@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">46</td>
+          <td><strong>SOLANO DAZA</strong></td>
+          <td>DANY STIVEN</td>
+          <td class="td-num">1012385743</td>
+          <td class="td-email"><a href="mailto:dssolanod@unal.edu.co">dssolanod@unal.edu.co</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">47</td>
+          <td><strong>SALOMON</strong></td>
+          <td>JUAN PABLO</td>
+          <td class="td-num">33693259</td>
+          <td class="td-email"><a href="mailto:juanpablo.salomon@ucse.edu.ar">juanpablo.salomon@ucse.edu.ar</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">48</td>
+          <td><strong>MAMANI</strong></td>
+          <td>DIEGO ARMANDO</td>
+          <td class="td-num">34387391</td>
+          <td class="td-email"><a href="mailto:diegoar.m@outlook.com">diegoar.m@outlook.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">49</td>
+          <td><strong>SALVITTI</strong></td>
+          <td>MELISA</td>
+          <td class="td-num">38790873</td>
+          <td class="td-email"><a href="mailto:ms.salvitti9@gmail.com">ms.salvitti9@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">50</td>
+          <td><strong>ROMERO HINESTROZA</strong></td>
+          <td>MARIA GABRIELA</td>
+          <td class="td-num">95514576</td>
+          <td class="td-email"><a href="mailto:other.alien96@gmail.com">other.alien96@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">51</td>
+          <td><strong>PRESA</strong></td>
+          <td>FERNANDA</td>
+          <td class="td-num">28167238</td>
+          <td class="td-email"><a href="mailto:fernandapresa@gmail.com">fernandapresa@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">52</td>
+          <td><strong>NEGRI</strong></td>
+          <td>MARTINA</td>
+          <td class="td-num">34123600</td>
+          <td class="td-email"><a href="mailto:martinegri@gmail.com">martinegri@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">53</td>
+          <td><strong>ALVAREZ</strong></td>
+          <td>BRIAN EMILIANO</td>
+          <td class="td-num">35588653</td>
+          <td class="td-email"><a href="mailto:brianemilianoalvarez@gmail.com">brianemilianoalvarez@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">54</td>
+          <td><strong>ORELLANA MORENO</strong></td>
+          <td>JOHANNA MICAELA</td>
+          <td class="td-num">37423046</td>
+          <td class="td-email"><a href="mailto:joham.orellana@gmail.com">joham.orellana@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">55</td>
+          <td><strong>CEBALLO</strong></td>
+          <td>CAROLINA DE LA PAZ</td>
+          <td class="td-num">37895594</td>
+          <td class="td-email"><a href="mailto:ceballocarolina@gmail.com">ceballocarolina@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">56</td>
+          <td><strong>GUERRA</strong></td>
+          <td>CAMILA AYLEN</td>
+          <td class="td-num">38851172</td>
+          <td class="td-email"><a href="mailto:camila.95.aylen@gmail.com">camila.95.aylen@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">57</td>
+          <td><strong>PFEFFERKORN</strong></td>
+          <td>ANA</td>
+          <td class="td-num">33768069</td>
+          <td class="td-email"><a href="mailto:anapfefferkorn@gmail.com">anapfefferkorn@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">58</td>
+          <td><strong>LANDABURU</strong></td>
+          <td>JUAN PABLO</td>
+          <td class="td-num">38789161</td>
+          <td class="td-email"><a href="mailto:juanpi.landaburu@gmail.com">juanpi.landaburu@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">59</td>
+          <td><strong>CAVALLARO TOR</strong></td>
+          <td>VIRGINIA</td>
+          <td class="td-num">4508951</td>
+          <td class="td-email"><a href="mailto:inia24@gmail.com">inia24@gmail.com</a></td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+<footer>FADU-UBA · Secretaría de Posgrado · Sistema de Gestión de Alumnos</footer>
+<script>
+function filtrar() {
+  var q = document.getElementById('buscador').value.toLowerCase();
+  var filas = document.querySelectorAll('#tabla-alumnos tr');
+  filas.forEach(function(f) {
+    f.classList.toggle('hidden', !f.textContent.toLowerCase().includes(q));
+  });
+}
+</script>
+</body>
+</html>

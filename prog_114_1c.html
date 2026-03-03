@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Historia y Crítica de la Arquitectura, el Diseño y el Urbanismo (MAHCADU) – Posgrado FADU</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f5f7; color: #222; min-height: 100vh; }
+header { background: #1a1a2e; color: white; padding: 18px 32px; display: flex; align-items: center; gap: 16px; }
+header img { height: 48px; }
+header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.5px; }
+header p { font-size: 0.85rem; color: #aac; margin-top: 2px; }
+.container { max-width: 1100px; margin: 32px auto; padding: 0 16px; }
+.back-btn { display: inline-flex; align-items: center; gap: 6px; color: #1a3a6c; text-decoration: none; font-size: 0.9rem; font-weight: 600; margin-bottom: 20px; }
+.back-btn:hover { text-decoration: underline; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.card { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 20px 24px; text-decoration: none; color: inherit; border-left: 5px solid #ccc; transition: box-shadow 0.2s, transform 0.2s; display: flex; flex-direction: column; gap: 8px; }
+.card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.13); transform: translateY(-2px); }
+.card .code { font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; color: #888; text-transform: uppercase; }
+.card .name { font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.card .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.badge { font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+.count { font-size: 0.82rem; color: #666; }
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+thead { background: #1a1a2e; color: white; }
+thead th { padding: 13px 14px; text-align: left; font-size: 0.82rem; letter-spacing: 0.5px; text-transform: uppercase; }
+tbody tr { border-bottom: 1px solid #eee; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #f7f9ff; }
+tbody td { padding: 11px 14px; font-size: 0.88rem; }
+.td-num { color: #555; font-size: 0.8rem; }
+.td-email a { color: #1a3a6c; text-decoration: none; }
+.td-email a:hover { text-decoration: underline; }
+.prog-header { background: white; border-radius: 10px; padding: 20px 28px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+.prog-header h2 { font-size: 1.25rem; font-weight: 700; color: #1a1a2e; }
+.prog-header .sub { font-size: 0.82rem; color: #888; margin-top: 4px; }
+.search-bar { margin-bottom: 18px; }
+.search-bar input { width: 100%; padding: 10px 16px; border: 1.5px solid #dde; border-radius: 8px; font-size: 0.95rem; outline: none; }
+.search-bar input:focus { border-color: #1a3a6c; }
+footer { text-align: center; color: #aaa; font-size: 0.78rem; padding: 28px; margin-top: 40px; }
+
+#tabla-alumnos tr.hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Secretaría de Posgrado – FADU · UBA</h1>
+    <p>Padrón de Alumnos · 1° Cohorte 2024</p>
+  </div>
+</header>
+<div class="container">
+  <a class="back-btn" href="index.html">← Volver al índice de programas</a>
+  <div class="prog-header">
+    <div>
+      <h2>Historia y Crítica de la Arquitectura, el Diseño y el Urbanismo (MAHCADU)</h2>
+      <div class="sub">Código de imputación: <strong>114</strong></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="badge" style="background:#e8edf7;color:#1a3a6c">MAESTRÍA</span>
+      <span class="count"><strong>13</strong> alumnos inscriptos</span>
+    </div>
+  </div>
+  <div class="search-bar">
+    <input type="text" id="buscador" placeholder="🔍  Buscar por apellido, nombre, DNI o e-mail..." oninput="filtrar()">
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Apellido</th>
+        <th>Nombre</th>
+        <th>DNI / Documento</th>
+        <th>E-Mail</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-alumnos">
+      
+        <tr>
+          <td class="td-num">1</td>
+          <td><strong>ALONSO</strong></td>
+          <td>ALEJANDRO ENRIQUE</td>
+          <td class="td-num">22547217</td>
+          <td class="td-email"><a href="mailto:aale_alonso@hotmail.com">aale_alonso@hotmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">2</td>
+          <td><strong>ALVAREZ MICOLTA</strong></td>
+          <td>SOR NATALIA</td>
+          <td class="td-num">42799874</td>
+          <td class="td-email"><a href="mailto:sornataliaalvarez@gmail.com">sornataliaalvarez@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">3</td>
+          <td><strong>CARRAZANA</strong></td>
+          <td>TOMAS FEDERICO</td>
+          <td class="td-num">40513088</td>
+          <td class="td-email"><a href="mailto:carrazanatomas97@gmail.com">carrazanatomas97@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">4</td>
+          <td><strong>DIAZ MARULANDA</strong></td>
+          <td>JUAN FELIPE</td>
+          <td class="td-num">1144056018</td>
+          <td class="td-email"><a href="mailto:arq.diaz.1017@gmail.com">arq.diaz.1017@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">5</td>
+          <td><strong>JAUREGUI JAUREGUI</strong></td>
+          <td>FERNANDO JORDY TEODORO</td>
+          <td class="td-num">118799492</td>
+          <td class="td-email"><a href="mailto:jaureguifernando007@gmail.com">jaureguifernando007@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">6</td>
+          <td><strong>MARQUEZ</strong></td>
+          <td>MARIA FLORENCIA</td>
+          <td class="td-num">38092314</td>
+          <td class="td-email"><a href="mailto:fmarquez@unrn.edu.ar">fmarquez@unrn.edu.ar</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">7</td>
+          <td><strong>MELLACE</strong></td>
+          <td>SANDRA KARINA</td>
+          <td class="td-num">22656454</td>
+          <td class="td-email"><a href="mailto:karina.mellace@gmail.com">karina.mellace@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">8</td>
+          <td><strong>MONNER SANS</strong></td>
+          <td>AGUSTINA</td>
+          <td class="td-num">39910723</td>
+          <td class="td-email"><span style="color:#bbb">—</span></td>
+        </tr>
+        <tr>
+          <td class="td-num">9</td>
+          <td><strong>PIÑEIRO</strong></td>
+          <td>MARIA BELEN</td>
+          <td class="td-num">38795545</td>
+          <td class="td-email"><a href="mailto:pineiromariabelen@gmail.com">pineiromariabelen@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">10</td>
+          <td><strong>ROMERO ALAMO</strong></td>
+          <td>JUAN CESAR ISRAEL</td>
+          <td class="td-num">456275619</td>
+          <td class="td-email"><a href="mailto:israelromeroalamo@gmail.com">israelromeroalamo@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">11</td>
+          <td><strong>SAAVEDRA SOTO</strong></td>
+          <td>MAIRON ALEJANDRO</td>
+          <td class="td-num">94164696</td>
+          <td class="td-email"><span style="color:#bbb">—</span></td>
+        </tr>
+        <tr>
+          <td class="td-num">12</td>
+          <td><strong>SALIS</strong></td>
+          <td>DANILA</td>
+          <td class="td-num">37277097</td>
+          <td class="td-email"><a href="mailto:danisalis1@gmail.com">danisalis1@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">13</td>
+          <td><strong>URRUTIA</strong></td>
+          <td>FEDERICO MATIAS</td>
+          <td class="td-num">25846056</td>
+          <td class="td-email"><a href="mailto:f.urrutia.arq@gmail.com">f.urrutia.arq@gmail.com</a></td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+<footer>FADU-UBA · Secretaría de Posgrado · Sistema de Gestión de Alumnos</footer>
+<script>
+function filtrar() {
+  var q = document.getElementById('buscador').value.toLowerCase();
+  var filas = document.querySelectorAll('#tabla-alumnos tr');
+  filas.forEach(function(f) {
+    f.classList.toggle('hidden', !f.textContent.toLowerCase().includes(q));
+  });
+}
+</script>
+</body>
+</html>

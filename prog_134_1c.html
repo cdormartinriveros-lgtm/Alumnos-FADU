@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seguridad e Higiene en la Industria de la Construcción – Posgrado FADU</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f5f7; color: #222; min-height: 100vh; }
+header { background: #1a1a2e; color: white; padding: 18px 32px; display: flex; align-items: center; gap: 16px; }
+header img { height: 48px; }
+header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.5px; }
+header p { font-size: 0.85rem; color: #aac; margin-top: 2px; }
+.container { max-width: 1100px; margin: 32px auto; padding: 0 16px; }
+.back-btn { display: inline-flex; align-items: center; gap: 6px; color: #1a3a6c; text-decoration: none; font-size: 0.9rem; font-weight: 600; margin-bottom: 20px; }
+.back-btn:hover { text-decoration: underline; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.card { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 20px 24px; text-decoration: none; color: inherit; border-left: 5px solid #ccc; transition: box-shadow 0.2s, transform 0.2s; display: flex; flex-direction: column; gap: 8px; }
+.card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.13); transform: translateY(-2px); }
+.card .code { font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; color: #888; text-transform: uppercase; }
+.card .name { font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.card .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.badge { font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+.count { font-size: 0.82rem; color: #666; }
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+thead { background: #1a1a2e; color: white; }
+thead th { padding: 13px 14px; text-align: left; font-size: 0.82rem; letter-spacing: 0.5px; text-transform: uppercase; }
+tbody tr { border-bottom: 1px solid #eee; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #f7f9ff; }
+tbody td { padding: 11px 14px; font-size: 0.88rem; }
+.td-num { color: #555; font-size: 0.8rem; }
+.td-email a { color: #1a3a6c; text-decoration: none; }
+.td-email a:hover { text-decoration: underline; }
+.prog-header { background: white; border-radius: 10px; padding: 20px 28px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+.prog-header h2 { font-size: 1.25rem; font-weight: 700; color: #1a1a2e; }
+.prog-header .sub { font-size: 0.82rem; color: #888; margin-top: 4px; }
+.search-bar { margin-bottom: 18px; }
+.search-bar input { width: 100%; padding: 10px 16px; border: 1.5px solid #dde; border-radius: 8px; font-size: 0.95rem; outline: none; }
+.search-bar input:focus { border-color: #1a3a6c; }
+footer { text-align: center; color: #aaa; font-size: 0.78rem; padding: 28px; margin-top: 40px; }
+
+#tabla-alumnos tr.hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Secretaría de Posgrado – FADU · UBA</h1>
+    <p>Padrón de Alumnos · 1° Cohorte 2024</p>
+  </div>
+</header>
+<div class="container">
+  <a class="back-btn" href="index.html">← Volver al índice de programas</a>
+  <div class="prog-header">
+    <div>
+      <h2>Seguridad e Higiene en la Industria de la Construcción</h2>
+      <div class="sub">Código de imputación: <strong>134</strong></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="badge" style="background:#e8f4ee;color:#2d6a4f">CARRERA</span>
+      <span class="count"><strong>16</strong> alumnos inscriptos</span>
+    </div>
+  </div>
+  <div class="search-bar">
+    <input type="text" id="buscador" placeholder="🔍  Buscar por apellido, nombre, DNI o e-mail..." oninput="filtrar()">
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Apellido</th>
+        <th>Nombre</th>
+        <th>DNI / Documento</th>
+        <th>E-Mail</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-alumnos">
+      
+        <tr>
+          <td class="td-num">1</td>
+          <td><strong>AMARILLA</strong></td>
+          <td>JESICA ELIZABET</td>
+          <td class="td-num">38667008</td>
+          <td class="td-email"><a href="mailto:jesicaamarilla35@gmail.com">jesicaamarilla35@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">2</td>
+          <td><strong>ANGEL</strong></td>
+          <td>PABLO ARIEL</td>
+          <td class="td-num">29789814</td>
+          <td class="td-email"><a href="mailto:arqmasuno@gmail.com">arqmasuno@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">3</td>
+          <td><strong>ARCURI</strong></td>
+          <td>MAILEN</td>
+          <td class="td-num">39063910</td>
+          <td class="td-email"><a href="mailto:mai.arcuri@outlook.com">mai.arcuri@outlook.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">4</td>
+          <td><strong>ARIAS</strong></td>
+          <td>JUAN JOSE</td>
+          <td class="td-num">30732478</td>
+          <td class="td-email"><a href="mailto:ariasarq_77@live.com.ar">ariasarq_77@live.com.ar</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">5</td>
+          <td><strong>ARRASCAETA</strong></td>
+          <td>LUCIA</td>
+          <td class="td-num">39856161</td>
+          <td class="td-email"><a href="mailto:arrascaetalucia@gmail.com">arrascaetalucia@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">6</td>
+          <td><strong>BLUMETTI</strong></td>
+          <td>CYNTHIA MICAELA</td>
+          <td class="td-num">35962811</td>
+          <td class="td-email"><a href="mailto:cmblumetti@gmail.com">cmblumetti@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">7</td>
+          <td><strong>CABRERA</strong></td>
+          <td>DANIELA BELEN</td>
+          <td class="td-num">40796154</td>
+          <td class="td-email"><a href="mailto:cabreradanielabelen@gmail.com">cabreradanielabelen@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">8</td>
+          <td><strong>DOLCINI</strong></td>
+          <td>PAULA MARLENE</td>
+          <td class="td-num">39550177</td>
+          <td class="td-email"><a href="mailto:dolcinipaula@gmail.com">dolcinipaula@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">9</td>
+          <td><strong>DUCHEN ARAMAYO</strong></td>
+          <td>GONZALO BRIAM</td>
+          <td class="td-num">18882765</td>
+          <td class="td-email"><span style="color:#bbb">—</span></td>
+        </tr>
+        <tr>
+          <td class="td-num">10</td>
+          <td><strong>FLORES</strong></td>
+          <td>FLORENCIA BELEN</td>
+          <td class="td-num">41289605</td>
+          <td class="td-email"><a href="mailto:florenciabflores@gmail.com">florenciabflores@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">11</td>
+          <td><strong>GARCIA</strong></td>
+          <td>ANDREA</td>
+          <td class="td-num">36739627</td>
+          <td class="td-email"><a href="mailto:andreagarcia@live.com">andreagarcia@live.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">12</td>
+          <td><strong>LOÑ BORGHETTI</strong></td>
+          <td>ROSARIO</td>
+          <td class="td-num">36825186</td>
+          <td class="td-email"><a href="mailto:roolb@live.com">roolb@live.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">13</td>
+          <td><strong>MARQUEZ</strong></td>
+          <td>DANIELA NAIR</td>
+          <td class="td-num">30912654</td>
+          <td class="td-email"><a href="mailto:arqdnm@gmail.com">arqdnm@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">14</td>
+          <td><strong>MIRANDA</strong></td>
+          <td>MAXIMILIANO ALEJANDRO</td>
+          <td class="td-num">26540719</td>
+          <td class="td-email"><a href="mailto:maximiranda@gmail.com">maximiranda@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">15</td>
+          <td><strong>PASTORINI</strong></td>
+          <td>DAIAN GERARDO</td>
+          <td class="td-num">37289613</td>
+          <td class="td-email"><a href="mailto:daian.pastorini@gmail.com">daian.pastorini@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">16</td>
+          <td><strong>WEINGANDT</strong></td>
+          <td>MARIA SILVINA</td>
+          <td class="td-num">28418489</td>
+          <td class="td-email"><a href="mailto:weigmariasilvia@gmail.com">weigmariasilvia@gmail.com</a></td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+<footer>FADU-UBA · Secretaría de Posgrado · Sistema de Gestión de Alumnos</footer>
+<script>
+function filtrar() {
+  var q = document.getElementById('buscador').value.toLowerCase();
+  var filas = document.querySelectorAll('#tabla-alumnos tr');
+  filas.forEach(function(f) {
+    f.classList.toggle('hidden', !f.textContent.toLowerCase().includes(q));
+  });
+}
+</script>
+</body>
+</html>

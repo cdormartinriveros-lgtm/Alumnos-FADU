@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maestría en Ciudades – Posgrado FADU</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f5f7; color: #222; min-height: 100vh; }
+header { background: #1a1a2e; color: white; padding: 18px 32px; display: flex; align-items: center; gap: 16px; }
+header img { height: 48px; }
+header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.5px; }
+header p { font-size: 0.85rem; color: #aac; margin-top: 2px; }
+.container { max-width: 1100px; margin: 32px auto; padding: 0 16px; }
+.back-btn { display: inline-flex; align-items: center; gap: 6px; color: #1a3a6c; text-decoration: none; font-size: 0.9rem; font-weight: 600; margin-bottom: 20px; }
+.back-btn:hover { text-decoration: underline; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.card { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 20px 24px; text-decoration: none; color: inherit; border-left: 5px solid #ccc; transition: box-shadow 0.2s, transform 0.2s; display: flex; flex-direction: column; gap: 8px; }
+.card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.13); transform: translateY(-2px); }
+.card .code { font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; color: #888; text-transform: uppercase; }
+.card .name { font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.card .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.badge { font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+.count { font-size: 0.82rem; color: #666; }
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+thead { background: #1a1a2e; color: white; }
+thead th { padding: 13px 14px; text-align: left; font-size: 0.82rem; letter-spacing: 0.5px; text-transform: uppercase; }
+tbody tr { border-bottom: 1px solid #eee; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #f7f9ff; }
+tbody td { padding: 11px 14px; font-size: 0.88rem; }
+.td-num { color: #555; font-size: 0.8rem; }
+.td-email a { color: #1a3a6c; text-decoration: none; }
+.td-email a:hover { text-decoration: underline; }
+.prog-header { background: white; border-radius: 10px; padding: 20px 28px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+.prog-header h2 { font-size: 1.25rem; font-weight: 700; color: #1a1a2e; }
+.prog-header .sub { font-size: 0.82rem; color: #888; margin-top: 4px; }
+.search-bar { margin-bottom: 18px; }
+.search-bar input { width: 100%; padding: 10px 16px; border: 1.5px solid #dde; border-radius: 8px; font-size: 0.95rem; outline: none; }
+.search-bar input:focus { border-color: #1a3a6c; }
+footer { text-align: center; color: #aaa; font-size: 0.78rem; padding: 28px; margin-top: 40px; }
+
+#tabla-alumnos tr.hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Secretaría de Posgrado – FADU · UBA</h1>
+    <p>Padrón de Alumnos · 1° Cohorte 2024</p>
+  </div>
+</header>
+<div class="container">
+  <a class="back-btn" href="index.html">← Volver al índice de programas</a>
+  <div class="prog-header">
+    <div>
+      <h2>Maestría en Ciudades</h2>
+      <div class="sub">Código de imputación: <strong>546</strong></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="badge" style="background:#e8edf7;color:#1a3a6c">MAESTRÍA</span>
+      <span class="count"><strong>19</strong> alumnos inscriptos</span>
+    </div>
+  </div>
+  <div class="search-bar">
+    <input type="text" id="buscador" placeholder="🔍  Buscar por apellido, nombre, DNI o e-mail..." oninput="filtrar()">
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Apellido</th>
+        <th>Nombre</th>
+        <th>DNI / Documento</th>
+        <th>E-Mail</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-alumnos">
+      
+        <tr>
+          <td class="td-num">1</td>
+          <td><strong>CASTAÑEDA RODRIGUEZ</strong></td>
+          <td>LORENA DEL ROCIO</td>
+          <td class="td-num">434552031</td>
+          <td class="td-email"><a href="mailto:lorena.castaneda@urp.edu.pe">lorena.castaneda@urp.edu.pe</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">2</td>
+          <td><strong>CRUZ CRUZ</strong></td>
+          <td>KARINA CONSTANZA</td>
+          <td class="td-num">188103014</td>
+          <td class="td-email"><a href="mailto:kcruzc03@gmail.com">kcruzc03@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">3</td>
+          <td><strong>DE LA CUADRA MUÑOZ</strong></td>
+          <td>ENRIQUE ANTONIO</td>
+          <td class="td-num">516915378</td>
+          <td class="td-email"><a href="mailto:edelacuadra@gmail.com">edelacuadra@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">4</td>
+          <td><strong>DE SOUZA CARDOSO</strong></td>
+          <td>PAULO HENRIQUE</td>
+          <td class="td-num">96202590</td>
+          <td class="td-email"><a href="mailto:paulo.hcardoso.arg@gmail.com">paulo.hcardoso.arg@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">5</td>
+          <td><strong>GOTTARDO</strong></td>
+          <td>ROMINA</td>
+          <td class="td-num">39917133</td>
+          <td class="td-email"><a href="mailto:romigottardo@gmail.com">romigottardo@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">6</td>
+          <td><strong>GROPPA</strong></td>
+          <td>NICOLAS</td>
+          <td class="td-num">39768952</td>
+          <td class="td-email"><a href="mailto:nicolas@groppa.com.ar">nicolas@groppa.com.ar</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">7</td>
+          <td><strong>JACOBO</strong></td>
+          <td>MARINA LAURA</td>
+          <td class="td-num">26949296</td>
+          <td class="td-email"><a href="mailto:jacobomarina@gmail.com">jacobomarina@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">8</td>
+          <td><strong>JEREZ</strong></td>
+          <td>LUCAS MATIAS</td>
+          <td class="td-num">32146055</td>
+          <td class="td-email"><a href="mailto:LUCASMJEREZ@GMAIL.COM">LUCASMJEREZ@GMAIL.COM</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">9</td>
+          <td><strong>MARTINEZ</strong></td>
+          <td>MICAELA</td>
+          <td class="td-num">38429878</td>
+          <td class="td-email"><a href="mailto:micaela.mrtz@outlook.com">micaela.mrtz@outlook.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">10</td>
+          <td><strong>MOLINAS ROMERO</strong></td>
+          <td>GUILLERMO ISAAC</td>
+          <td class="td-num">3420120</td>
+          <td class="td-email"><a href="mailto:gmolinas@fiuna.edu.py">gmolinas@fiuna.edu.py</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">11</td>
+          <td><strong>MONTESINOS HUAMAN</strong></td>
+          <td>BETSIA JESUS</td>
+          <td class="td-num">95470927</td>
+          <td class="td-email"><a href="mailto:betsymontesinos.arq@gmail.com">betsymontesinos.arq@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">12</td>
+          <td><strong>MOURO</strong></td>
+          <td>JOAQUIN NAHUEL</td>
+          <td class="td-num">36637726</td>
+          <td class="td-email"><a href="mailto:joaquinmouro@gmail.com">joaquinmouro@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">13</td>
+          <td><strong>PALMER</strong></td>
+          <td>EMILY LORNA</td>
+          <td class="td-num">94205110</td>
+          <td class="td-email"><a href="mailto:emily.lorna.palmer@gmail.com">emily.lorna.palmer@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">14</td>
+          <td><strong>PEREZ ARIZMENDI</strong></td>
+          <td>LAURA JUDITH</td>
+          <td class="td-num">20202265</td>
+          <td class="td-email"><a href="mailto:lperezarizmendi@cbc.uba.ar">lperezarizmendi@cbc.uba.ar</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">15</td>
+          <td><strong>PIEROBON</strong></td>
+          <td>MARIANO LUIGI</td>
+          <td class="td-num">35511848</td>
+          <td class="td-email"><a href="mailto:luigipierobon12@gmail.com">luigipierobon12@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">16</td>
+          <td><strong>RAINERO</strong></td>
+          <td>CAROLINA HAYDEE</td>
+          <td class="td-num">14510417</td>
+          <td class="td-email"><a href="mailto:carorain@hotmail.com">carorain@hotmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">17</td>
+          <td><strong>RAMIREZ</strong></td>
+          <td>DINA ANABEL</td>
+          <td class="td-num">34023210</td>
+          <td class="td-email"><a href="mailto:dinaanabelramirez.210a@fadu.uba.ar">dinaanabelramirez.210a@fadu.uba.ar</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">18</td>
+          <td><strong>SAVOCA TRUZZO</strong></td>
+          <td>CAROLINA</td>
+          <td class="td-num">38151942</td>
+          <td class="td-email"><a href="mailto:csavocatruzzo@gmail.com">csavocatruzzo@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">19</td>
+          <td><strong>VILLAS MONTECINOS</strong></td>
+          <td>DIEGO WLADIMIR</td>
+          <td class="td-num">181230657</td>
+          <td class="td-email"><a href="mailto:diego.w.villas@gmail.com">diego.w.villas@gmail.com</a></td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+<footer>FADU-UBA · Secretaría de Posgrado · Sistema de Gestión de Alumnos</footer>
+<script>
+function filtrar() {
+  var q = document.getElementById('buscador').value.toLowerCase();
+  var filas = document.querySelectorAll('#tabla-alumnos tr');
+  filas.forEach(function(f) {
+    f.classList.toggle('hidden', !f.textContent.toLowerCase().includes(q));
+  });
+}
+</script>
+</body>
+</html>

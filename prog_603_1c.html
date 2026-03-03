@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sustentabilidad en Arquitectura y Urbanismo (SAU) – Posgrado FADU</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f5f7; color: #222; min-height: 100vh; }
+header { background: #1a1a2e; color: white; padding: 18px 32px; display: flex; align-items: center; gap: 16px; }
+header img { height: 48px; }
+header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.5px; }
+header p { font-size: 0.85rem; color: #aac; margin-top: 2px; }
+.container { max-width: 1100px; margin: 32px auto; padding: 0 16px; }
+.back-btn { display: inline-flex; align-items: center; gap: 6px; color: #1a3a6c; text-decoration: none; font-size: 0.9rem; font-weight: 600; margin-bottom: 20px; }
+.back-btn:hover { text-decoration: underline; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.card { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 20px 24px; text-decoration: none; color: inherit; border-left: 5px solid #ccc; transition: box-shadow 0.2s, transform 0.2s; display: flex; flex-direction: column; gap: 8px; }
+.card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.13); transform: translateY(-2px); }
+.card .code { font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; color: #888; text-transform: uppercase; }
+.card .name { font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.card .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+.badge { font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+.count { font-size: 0.82rem; color: #666; }
+table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+thead { background: #1a1a2e; color: white; }
+thead th { padding: 13px 14px; text-align: left; font-size: 0.82rem; letter-spacing: 0.5px; text-transform: uppercase; }
+tbody tr { border-bottom: 1px solid #eee; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #f7f9ff; }
+tbody td { padding: 11px 14px; font-size: 0.88rem; }
+.td-num { color: #555; font-size: 0.8rem; }
+.td-email a { color: #1a3a6c; text-decoration: none; }
+.td-email a:hover { text-decoration: underline; }
+.prog-header { background: white; border-radius: 10px; padding: 20px 28px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+.prog-header h2 { font-size: 1.25rem; font-weight: 700; color: #1a1a2e; }
+.prog-header .sub { font-size: 0.82rem; color: #888; margin-top: 4px; }
+.search-bar { margin-bottom: 18px; }
+.search-bar input { width: 100%; padding: 10px 16px; border: 1.5px solid #dde; border-radius: 8px; font-size: 0.95rem; outline: none; }
+.search-bar input:focus { border-color: #1a3a6c; }
+footer { text-align: center; color: #aaa; font-size: 0.78rem; padding: 28px; margin-top: 40px; }
+
+#tabla-alumnos tr.hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Secretaría de Posgrado – FADU · UBA</h1>
+    <p>Padrón de Alumnos · 1° Cohorte 2024</p>
+  </div>
+</header>
+<div class="container">
+  <a class="back-btn" href="index.html">← Volver al índice de programas</a>
+  <div class="prog-header">
+    <div>
+      <h2>Sustentabilidad en Arquitectura y Urbanismo (SAU)</h2>
+      <div class="sub">Código de imputación: <strong>603</strong></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="badge" style="background:#e8f4ee;color:#2d6a4f">CARRERA</span>
+      <span class="count"><strong>21</strong> alumnos inscriptos</span>
+    </div>
+  </div>
+  <div class="search-bar">
+    <input type="text" id="buscador" placeholder="🔍  Buscar por apellido, nombre, DNI o e-mail..." oninput="filtrar()">
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Apellido</th>
+        <th>Nombre</th>
+        <th>DNI / Documento</th>
+        <th>E-Mail</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-alumnos">
+      
+        <tr>
+          <td class="td-num">1</td>
+          <td><strong>ARELLANO FUENTES</strong></td>
+          <td>JADE ALICIA</td>
+          <td class="td-num">136704168</td>
+          <td class="td-email"><a href="mailto:jadearellano.arquitectura@gmail.com">jadearellano.arquitectura@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">2</td>
+          <td><strong>BASILE</strong></td>
+          <td>SOL BELEN</td>
+          <td class="td-num">40676923</td>
+          <td class="td-email"><a href="mailto:solbbasile@gmail.com">solbbasile@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">3</td>
+          <td><strong>BENEDETTI</strong></td>
+          <td>MICAELA AYLEN</td>
+          <td class="td-num">40784243</td>
+          <td class="td-email"><a href="mailto:micaylen_b@hotmail.com">micaylen_b@hotmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">4</td>
+          <td><strong>BERTOLDI GALLO</strong></td>
+          <td>JUAN CRUZ</td>
+          <td class="td-num">29826282</td>
+          <td class="td-email"><a href="mailto:bertoldijc@gmail.com">bertoldijc@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">5</td>
+          <td><strong>BIAGIONI</strong></td>
+          <td>EZEQUIEL OSCAR</td>
+          <td class="td-num">34692458</td>
+          <td class="td-email"><a href="mailto:ezequielbiagioniarq@gmail.com">ezequielbiagioniarq@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">6</td>
+          <td><strong>CARDONA JIMENEZ</strong></td>
+          <td>JULIANA</td>
+          <td class="td-num">43188707</td>
+          <td class="td-email"><a href="mailto:juliana.arquitectura@gmail.com">juliana.arquitectura@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">7</td>
+          <td><strong>CHAVES</strong></td>
+          <td>MARIA FLORENCIA</td>
+          <td class="td-num">40882465</td>
+          <td class="td-email"><a href="mailto:mariaflorenciachaves@gmail.com">mariaflorenciachaves@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">8</td>
+          <td><strong>DIAZ</strong></td>
+          <td>LORENA JUDITH</td>
+          <td class="td-num">28151634</td>
+          <td class="td-email"><a href="mailto:arq.ljdiaz@gmail.com">arq.ljdiaz@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">9</td>
+          <td><strong>LOPEZ</strong></td>
+          <td>MARTIN DARIO</td>
+          <td class="td-num">25675293</td>
+          <td class="td-email"><a href="mailto:martin@mahe.com.ar">martin@mahe.com.ar</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">10</td>
+          <td><strong>MARTINEZ MENDEZ</strong></td>
+          <td>LIZ MARIELA</td>
+          <td class="td-num">3992882</td>
+          <td class="td-email"><a href="mailto:lizmart94.lm@gmail.com">lizmart94.lm@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">11</td>
+          <td><strong>MATTAR PINA</strong></td>
+          <td>MARIA VIRGINIA</td>
+          <td class="td-num">39524063</td>
+          <td class="td-email"><a href="mailto:virgimattar@gmail.com">virgimattar@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">12</td>
+          <td><strong>MISURELLI</strong></td>
+          <td>JAVIER IGNACIO</td>
+          <td class="td-num">27556745</td>
+          <td class="td-email"><a href="mailto:javiermisurelli@yahoo.com.ar">javiermisurelli@yahoo.com.ar</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">13</td>
+          <td><strong>PACHECO ROMERO</strong></td>
+          <td>JUAN CARLOS</td>
+          <td class="td-num">96353953</td>
+          <td class="td-email"><a href="mailto:juancarlospacheco1402@hotmail.com">juancarlospacheco1402@hotmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">14</td>
+          <td><strong>PAGANOTTI DI PRINZIO</strong></td>
+          <td>PAULINA DONATELLA</td>
+          <td class="td-num">41327976</td>
+          <td class="td-email"><a href="mailto:paganotti.donatella@gmail.com">paganotti.donatella@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">15</td>
+          <td><strong>PEREZ LAZARO</strong></td>
+          <td>BERNABE ISMAEL</td>
+          <td class="td-num">39739198</td>
+          <td class="td-email"><a href="mailto:bernabe.perezlazaro@gmail.com">bernabe.perezlazaro@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">16</td>
+          <td><strong>PEREZ POSE</strong></td>
+          <td>MARISOL MERCEDES</td>
+          <td class="td-num">38613700</td>
+          <td class="td-email"><a href="mailto:marisolperezpose@hotmail.com">marisolperezpose@hotmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">17</td>
+          <td><strong>RINCON CARRILLO</strong></td>
+          <td>VICTOR MANUEL</td>
+          <td class="td-num">96324639</td>
+          <td class="td-email"><a href="mailto:manuelrc6@gmail.com">manuelrc6@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">18</td>
+          <td><strong>RIVEROS FERREIRA</strong></td>
+          <td>MARIA BELEN</td>
+          <td class="td-num">3863690</td>
+          <td class="td-email"><a href="mailto:belenriverosferreira@gmail.com">belenriverosferreira@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">19</td>
+          <td><strong>SAENZ NUÑEZ</strong></td>
+          <td>JOSE LUIS</td>
+          <td class="td-num">8357809</td>
+          <td class="td-email"><a href="mailto:jlsaenz56@gmail.com">jlsaenz56@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">20</td>
+          <td><strong>SOLAN</strong></td>
+          <td>RODRIGO JAVIER</td>
+          <td class="td-num">35996353</td>
+          <td class="td-email"><a href="mailto:rodrigosolan@hotmail.com">rodrigosolan@hotmail.com</a></td>
+        </tr>
+        <tr>
+          <td class="td-num">21</td>
+          <td><strong>ZOCCO</strong></td>
+          <td>FRANCO PASQUALE</td>
+          <td class="td-num">41472847</td>
+          <td class="td-email"><a href="mailto:francozocco98@gmail.com">francozocco98@gmail.com</a></td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+<footer>FADU-UBA · Secretaría de Posgrado · Sistema de Gestión de Alumnos</footer>
+<script>
+function filtrar() {
+  var q = document.getElementById('buscador').value.toLowerCase();
+  var filas = document.querySelectorAll('#tabla-alumnos tr');
+  filas.forEach(function(f) {
+    f.classList.toggle('hidden', !f.textContent.toLowerCase().includes(q));
+  });
+}
+</script>
+</body>
+</html>
